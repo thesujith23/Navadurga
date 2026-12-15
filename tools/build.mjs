@@ -773,6 +773,7 @@ function homePage() {
   <div class="wrap">
     <div class="hero__meta">
       <span class="chip"><i class="dot" aria-hidden="true"></i>Bengaluru · Karnataka</span>
+      <span class="chip">Mangalore · Karkala</span>
       <span class="chip">Since 2014</span>
     </div>
     <h1>
@@ -883,7 +884,7 @@ ${reviewsSection()}
         <p class="eyebrow" data-reveal>Coverage</p>
         <h2 class="h2 mt-2" data-reveal>City crews.<br>State reach.</h2>
       </div>
-      <p data-reveal>Our Bengaluru office handles enquiries for Mangaluru (Mangalore), Karkala and other locations across Karnataka. We also take on large commercial and industrial projects across South India.</p>
+      <p data-reveal>We serve Bengaluru (Bangalore), Mangaluru (Mangalore) and Karkala for electrical and MEP projects. Our Bengaluru office also handles enquiries from across Karnataka.</p>
     </div>
     <div class="coverage__stage">
       <div class="map-card" data-reveal>
@@ -1172,9 +1173,9 @@ ${ctaBlock("")}`;
 
 function aboutPage() {
   const team = [
-    ["C", "Chethan", "Chief Executive Officer", "Leads approvals, client relations and delivery across Karnataka."],
-    ["N", "Naveen Kumar", "Technical Director", "Owns design, testing and the engineering standard on every site."],
-    ["M", "Mithun", "General Manager", "Runs site teams, material and the maintenance contracts."]
+    ["mithun", "Mr. Chethan", "Chief Executive Officer", "Leads company operations, client relationships and project delivery."],
+    ["technical-director", "Mr. Naveen Kumar", "Technical Director", "Oversees engineering design, testing and technical standards."],
+    ["chethan", "Mr. Mithun", "Managing Director", "Provides overall business direction and oversees strategic planning."]
   ];
   const body = `
 ${phero("", [["Home", "index.html"], ["About", "about.html"]], "Power people.<br>Since 2014.", "A Class I electrical and MEP contractor from Nagarabhavi, Bengaluru. Our own engineers, our own supervisors, one line of accountability.", "hero-about.jpg")}
@@ -1237,11 +1238,11 @@ ${phero("", [["Home", "index.html"], ["About", "about.html"]], "Power people.<br
     <div class="team">
       ${team
         .map(
-          ([initial, name, role, text]) => `<div class="member" data-reveal>
-        <div class="ph" aria-hidden="true">${initial}</div>
+          ([portrait, name, role, text]) => `<div class="member" data-reveal>
+        ${portrait ? `<div class="member__portrait"><img src="assets/img/${portrait}.png" alt="Portrait of ${name}, ${role}" width="1024" height="1024" loading="lazy" decoding="async"></div>` : `<div class="ph" aria-hidden="true">${name.replace(/^Mr. /, "")[0]}</div>`}
         <span class="role">${role}</span>
         <h3>${name}</h3>
-        <p>${text}</p>
+        ${text ? `<p>${text}</p>` : ""}
       </div>`
         )
         .join("\n      ")}
@@ -1326,8 +1327,11 @@ ${phero(
       <h2 class="h2 mt-2" data-reveal>Where we<br>reach.</h2>
     </div>
     <div data-reveal>
+      <p class="lead-areas">Primary service areas</p>
+      <ul class="areas areas--primary"><li>Bengaluru (Bangalore)</li><li>Mangaluru (Mangalore)</li><li>Karkala</li></ul>
+      <p class="lead-areas">Other areas served</p>
       <ul class="areas">
-        <li>Nagarabhavi</li><li>Rajajinagar</li><li>Yeshwanthpur</li><li>Peenya</li><li>Hebbal</li><li>Whitefield</li><li>Electronic City</li><li>Bommasandra</li><li>Devanahalli</li><li>Mangaluru (Mangalore)</li><li>Karkala</li><li>Mysuru</li><li>Tumakuru</li><li>Hassan</li><li>Ramanagara</li><li>Mandya</li>
+        <li>Nagarabhavi</li><li>Rajajinagar</li><li>Yeshwanthpur</li><li>Peenya</li><li>Hebbal</li><li>Whitefield</li><li>Electronic City</li><li>Bommasandra</li><li>Devanahalli</li><li>Mysuru</li><li>Tumakuru</li><li>Hassan</li><li>Ramanagara</li><li>Mandya</li>
       </ul>
     </div>
   </div>
