@@ -1,0 +1,47 @@
+// Minimal static file server for local preview.
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const published = process.argv.includes("--dist");
+const root = fileURLToPath(new URL(published ? "../dist/" : "../", import.meta.url));
+const port = Number(process.env.PORT || 4321);
+const types = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".jpg": "image/jpeg",
+  ".svg": "image/svg+xml",
+  ".xml": "application/xml",
+  ".txt": "text/plain; charset=utf-8"
+};
+
+createServer(async (req, res) => {
+  try {
+    let p = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    if (/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\/?$/.test(p)) {
+      const slug = p.replace(/\/$/, "");
+      const mapped = published ? slug + "/index.html" : slug + ".html";
+      if ((await stat(join(root, mapped))).isFile()) {
+        if (!p.endsWith("/")) {
+          res.writeHead(301, { Location: slug + "/" + new URL(req.url, "http://localhost").search });
+          res.end();
+          return;
+        }
+        p = mapped;
+      }
+    }
+    let file = normalize(join(root, p));
+    if (!file.startsWith(normalize(root))) { res.writeHead(403).end("Forbidden"); return; }
+    try { if ((await stat(file)).isDirectory()) file = join(file, "index.html"); } catch { /* ignore */ }
+    const body = await readFile(file);
+    res.writeHead(200, { "content-type": types[extname(file)] || "application/octet-stream" });
+    res.end(body);
+  } catch {
+    res.writeHead(404, { "content-type": "text/html" });
+    res.end("<h1>404</h1>");
+  }
+}).listen(port, "127.0.0.1", () => console.log(`Serving on http://127.0.0.1:${port}`));

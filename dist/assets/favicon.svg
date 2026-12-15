@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 51 199 199" class="nd-brand" role="img" aria-label="Navadurga Electricals">
+  <defs>
+    <linearGradient id="nd-metal" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#fff6a0"/><stop offset=".42" stop-color="var(--lime,#ffe500)"/><stop offset="1" stop-color="#c18a00"/>
+    </linearGradient>
+    <linearGradient id="nd-bevel" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#8d5900"/><stop offset=".6" stop-color="#edb700"/><stop offset="1" stop-color="#fff491"/>
+    </linearGradient>
+    <linearGradient id="nd-fold" x1=".4" y1="0" x2=".6" y2="1">
+      <stop stop-color="#986200"/><stop offset=".55" stop-color="#ffdf00"/><stop offset="1" stop-color="#fff78b"/>
+    </linearGradient>
+  </defs>
+  <g class="nd-shield" fill="url(#nd-metal)">
+    <g class="nd-left">
+      <path d="M30 81Q68 57 117 55L101 75Q73 78 53 90Q49 151 107 203L96 224Q24 163 30 81Z" fill="url(#nd-bevel)"/>
+      <path d="M35 78Q73 57 117 55L104 71Q74 73 53 86Z"/>
+      <path d="M35 78L53 86Q47 151 107 203L99 219Q33 163 35 78Z" fill="url(#nd-fold)"/>
+    </g>
+    <g class="nd-right">
+      <path d="M113 74L130 56Q181 62 210 84Q231 179 140 246L111 230L124 215L136 221Q198 164 189 95Q153 77 113 74Z" fill="url(#nd-bevel)"/>
+      <path d="M121 69L130 56Q181 62 210 84L197 90Q159 70 121 69Z"/>
+      <path d="M197 90L210 84Q231 179 142 245L141 224Q211 160 197 90Z"/>
+      <path d="M124 215L141 224L142 245L111 230Z" fill="url(#nd-bevel)"/>
+    </g>
+    <g class="nd-monogram">
+      <path d="M73 94L81 89L102 111V186Q83 168 73 153Z" fill="url(#nd-bevel)"/>
+      <path d="M81 89L95 106V177L81 160Z" fill="url(#nd-fold)"/>
+      <path d="M141 95L152 91H170V170L154 194L141 169Z" fill="url(#nd-bevel)"/>
+      <path d="M81 89L103 90L152 145V91H170V170L154 194L102 132L102 186L95 177V109Z"/>
+      <path d="M95 109L151 177L154 194L102 132L102 186L95 177Z" fill="url(#nd-fold)"/>
+    </g>
+  </g>
+</svg>

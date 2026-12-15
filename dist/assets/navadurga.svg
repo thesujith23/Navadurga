@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 51 812 199" class="nd-brand" role="img" aria-label="Navadurga Electricals">
+  <defs>
+    <linearGradient id="nd-metal" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#fff6a0"/><stop offset=".42" stop-color="var(--lime,#ffe500)"/><stop offset="1" stop-color="#c18a00"/>
+    </linearGradient>
+    <linearGradient id="nd-bevel" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#8d5900"/><stop offset=".6" stop-color="#edb700"/><stop offset="1" stop-color="#fff491"/>
+    </linearGradient>
+    <linearGradient id="nd-fold" x1=".4" y1="0" x2=".6" y2="1">
+      <stop stop-color="#986200"/><stop offset=".55" stop-color="#ffdf00"/><stop offset="1" stop-color="#fff78b"/>
+    </linearGradient>
+  </defs>
+  <g class="nd-shield" fill="url(#nd-metal)">
+    <g class="nd-left">
+      <path d="M30 81Q68 57 117 55L101 75Q73 78 53 90Q49 151 107 203L96 224Q24 163 30 81Z" fill="url(#nd-bevel)"/>
+      <path d="M35 78Q73 57 117 55L104 71Q74 73 53 86Z"/>
+      <path d="M35 78L53 86Q47 151 107 203L99 219Q33 163 35 78Z" fill="url(#nd-fold)"/>
+    </g>
+    <g class="nd-right">
+      <path d="M113 74L130 56Q181 62 210 84Q231 179 140 246L111 230L124 215L136 221Q198 164 189 95Q153 77 113 74Z" fill="url(#nd-bevel)"/>
+      <path d="M121 69L130 56Q181 62 210 84L197 90Q159 70 121 69Z"/>
+      <path d="M197 90L210 84Q231 179 142 245L141 224Q211 160 197 90Z"/>
+      <path d="M124 215L141 224L142 245L111 230Z" fill="url(#nd-bevel)"/>
+    </g>
+    <g class="nd-monogram">
+      <path d="M73 94L81 89L102 111V186Q83 168 73 153Z" fill="url(#nd-bevel)"/>
+      <path d="M81 89L95 106V177L81 160Z" fill="url(#nd-fold)"/>
+      <path d="M141 95L152 91H170V170L154 194L141 169Z" fill="url(#nd-bevel)"/>
+      <path d="M81 89L103 90L152 145V91H170V170L154 194L102 132L102 186L95 177V109Z"/>
+      <path d="M95 109L151 177L154 194L102 132L102 186L95 177Z" fill="url(#nd-fold)"/>
+    </g>
+  </g>
+  <g class="nd-name" fill="var(--white,#111417)" fill-rule="evenodd">
+    <path d="M232 163V97H251L279 131V97H300V163H281L253 129V163Z"/>
+    <path d="M300 163L328 97H346L375 163H353L337 124L321 163Z"/>
+    <path d="M356 97H379L395 137L410 97H432L405 163H384Z"/>
+    <path d="M413 163L442 97H461L489 163H467L451 124L436 163Z"/>
+    <path d="M490 97H518C566 97 568 163 518 163H490ZM511 114V146H518C540 146 540 114 518 114Z"/>
+    <path d="M557 97H578V134C578 151 602 151 602 134V97H623V133C623 176 557 176 557 133Z"/>
+    <path d="M627 163V97H662C693 97 697 128 673 138L691 163H667L652 140H648V163ZM648 113V125H660C670 125 670 113 660 113Z"/>
+    <path d="M756 105L744 119C729 106 710 112 710 131C710 145 720 152 737 147V139H724V124H756V156C732 173 689 166 689 131C689 97 731 84 756 105Z"/>
+    <path d="M756 163L784 97H803L833 163H810L793 124L777 163Z"/>
+  </g>
+  <g class="nd-sub" stroke="var(--accent,#896500)" stroke-width="7" fill="none" stroke-linejoin="round">
+    <path class="nd-rules" stroke-width="4" stroke-linecap="round" d="M232 194H296M759 194H826"/>
+    <path d="M334 182H317V206H334M317 194H332M358 179V206H376M415 182H398V206H415M398 194H413"/>
+    <path d="M459 185C448 175 437 183 437 194S448 213 459 203M477 182H501M489 182V210"/>
+    <path d="M524 210V182H533C544 182 544 195 533 195H524M533 195L543 209M568 179V210"/>
+    <path d="M617 185C606 175 595 183 595 194S606 213 617 203M636 209L648 182H650L661 209M640 200H657"/>
+    <path d="M684 179V206H702M738 185C727 177 717 184 722 191C725 195 739 193 737 202C736 209 725 209 719 203"/>
+  </g>
+</svg>
