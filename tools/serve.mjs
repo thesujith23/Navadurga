@@ -21,7 +21,17 @@ const types = {
 
 createServer(async (req, res) => {
   try {
-    let p = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    const requestUrl = new URL(req.url, "http://localhost");
+    let p = decodeURIComponent(requestUrl.pathname);
+    if (/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(p)) {
+      const clean = p.replace(/(?:^|\/)index\.html$/, "/").replace(/\.html$/, "/");
+      const source = published ? join(root, clean, "index.html") : join(root, p);
+      if ((await stat(source)).isFile()) {
+        res.writeHead(308, { Location: clean + requestUrl.search });
+        res.end();
+        return;
+      }
+    }
     if (/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\/?$/.test(p)) {
       const slug = p.replace(/\/$/, "");
       const mapped = published ? slug + "/index.html" : slug + ".html";

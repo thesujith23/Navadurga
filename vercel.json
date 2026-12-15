@@ -1,0 +1,109 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node tools/publish.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/careers.html",
+      "destination": "/careers/",
+      "permanent": true
+    },
+    {
+      "source": "/clients.html",
+      "destination": "/clients/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/enquiry.html",
+      "destination": "/enquiry/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery.html",
+      "destination": "/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/facility-management.html",
+      "destination": "/services/facility-management/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ht-lt.html",
+      "destination": "/services/ht-lt/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mep-designing.html",
+      "destination": "/services/mep-designing/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mep-maintenance.html",
+      "destination": "/services/mep-maintenance/",
+      "permanent": true
+    },
+    {
+      "source": "/services/plumbing.html",
+      "destination": "/services/plumbing/",
+      "permanent": true
+    },
+    {
+      "source": "/services/pwd-civil-contractor.html",
+      "destination": "/services/pwd-civil-contractor/",
+      "permanent": true
+    },
+    {
+      "source": "/services/solar-inverter-installations.html",
+      "destination": "/services/solar-inverter-installations/",
+      "permanent": true
+    },
+    {
+      "source": "/terms-conditions.html",
+      "destination": "/terms-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials.html",
+      "destination": "/testimonials/",
+      "permanent": true
+    },
+    {
+      "source": "/electricians-bangalore.html",
+      "destination": "/electricians-bangalore/",
+      "permanent": true
+    }
+  ]
+}

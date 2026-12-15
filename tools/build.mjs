@@ -1724,3 +1724,4 @@ ${locations.sort().map(url => "  <url><loc>" + url + "</loc></url>").join("\n")}
 
 // Add local electrical search landing page after generating the sitemap.
 await import('./local-seo.mjs');
+await import('./clean-links.mjs');

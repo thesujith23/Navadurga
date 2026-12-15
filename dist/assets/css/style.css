@@ -3097,41 +3097,28 @@ textarea {
   }
 }
 
-/* Homepage service photos on desktop. */
+/* Match the visible, unblurred service photos used in the mobile layout. */
 @media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
-  #services .tiles .tile {
-    background: #18212a;
-    color: #fff;
+  #services .tiles .tile .tile__photo {
+    opacity: .5;
+    filter: grayscale(1) brightness(.34) contrast(1.08);
+    transform: none;
   }
-  #services .tiles .tile::before {
-    content: "";
+  #services .tiles .tile--img img {
     position: absolute;
     inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(8, 14, 22, .25), rgba(8, 14, 22, .72));
+    z-index: 0;
+    filter: grayscale(1) contrast(1.05);
+    transform: none;
   }
-  #services .tiles .tile .tile__photo,
-  #services .tiles .tile--img img {
-    opacity: .9;
-    filter: blur(5px);
-    transform: scale(1.06);
-    transition: filter .45s var(--ease), opacity .45s var(--ease), transform .7s var(--ease);
-  }
-  #services .tiles .tile--img img { position: absolute; inset: 0; z-index: 0; }
-  #services .tiles .tile > :not(.tile__photo):not(img) { z-index: 2; }
-  #services .tiles .tile h3,
-  #services .tiles .tile .no,
-  #services .tiles .tile .line,
-  #services .tiles .tile svg,
-  #services .tiles .tile .cap { color: #fff; }
-  #services .tiles .tile .no,
-  #services .tiles .tile .line { opacity: .85; }
-  #services .tiles .tile:is(:hover, :focus-visible) .tile__photo,
-  #services .tiles .tile--img:is(:hover, :focus-visible) img {
+  #services .tiles .tile:is(:hover, :focus-visible) .tile__photo {
     opacity: 1;
-    filter: none;
-    transform: scale(1);
+    filter: grayscale(.2) brightness(.5) contrast(1.05);
+    transform: none;
+  }
+  #services .tiles .tile--img:is(:hover, :focus-visible) img {
+    filter: grayscale(0) contrast(1.05);
+    transform: none;
   }
 }
 
