@@ -3003,6 +3003,11 @@ html[data-theme="light"] .loader-logo {
 }
 
 /* The mark inherits the active theme. Keep the artwork transparent. */
+/* Keep the company lettering blue in both themes, including the loader and footer. */
+html { --brand-lettering: #65baf0; }
+html[data-theme="light"] { --brand-lettering: #08639f; }
+.nd-brand .nd-name { fill: var(--brand-lettering); }
+.nd-brand .nd-sub { stroke: var(--brand-lettering); }
 .logo svg.nd-brand, .loader-logo .nd-brand {
   display: block;
   width: min(186px, 48vw);
