@@ -207,17 +207,25 @@
     my = 0,
     sx = 0,
     sy = 0;
+  var parallaxQueued = false;
+  function queueParallax() {
+    if (reduce || document.hidden || parallaxQueued) return;
+    parallaxQueued = true;
+    requestAnimationFrame(loop);
+  }
 
   window.addEventListener(
     "mousemove",
     function (e) {
       mx = (e.clientX / window.innerWidth - 0.5) * 2;
       my = (e.clientY / window.innerHeight - 0.5) * 2;
+      queueParallax();
     },
     { passive: true },
   );
 
   function loop() {
+    parallaxQueued = false;
     if (!document.hidden && !reduce) {
       var vh = window.innerHeight;
       var y = scrollPick;
@@ -248,11 +256,13 @@
 
         var scene = document.querySelector("[data-scene]");
         if (scene) scene.mouse = { x: sx, y: sy };
+        if (mouseBusy) queueParallax();
       }
     }
-    requestAnimationFrame(loop);
   }
-  requestAnimationFrame(loop);
+  window.addEventListener("scroll", queueParallax, { passive: true });
+  document.addEventListener("visibilitychange", queueParallax);
+  queueParallax();
 
   /* Magnetic buttons */
   if (!reduce && window.matchMedia("(pointer: fine)").matches) {
