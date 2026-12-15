@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="26 51 812 199" class="nd-brand" role="img" aria-label="Navadurga Electricals">
   <defs>
     <linearGradient id="nd-metal" x1="0" y1="0" x2=".7" y2="1">
-      <stop stop-color="#fff6a0"/><stop offset=".42" stop-color="var(--lime,#ffe500)"/><stop offset="1" stop-color="#c18a00"/>
+      <stop stop-color="#49d8f4"/><stop offset=".42" stop-color="#087fc5"/><stop offset="1" stop-color="#00487e"/>
     </linearGradient>
     <linearGradient id="nd-bevel" x1="0" y1="0" x2="1" y2=".35">
-      <stop stop-color="#8d5900"/><stop offset=".6" stop-color="#edb700"/><stop offset="1" stop-color="#fff491"/>
+      <stop stop-color="#00467e"/><stop offset=".6" stop-color="#008ecb"/><stop offset="1" stop-color="#56e0f2"/>
     </linearGradient>
     <linearGradient id="nd-fold" x1=".4" y1="0" x2=".6" y2="1">
-      <stop stop-color="#986200"/><stop offset=".55" stop-color="#ffdf00"/><stop offset="1" stop-color="#fff78b"/>
+      <stop stop-color="#005798"/><stop offset=".55" stop-color="#00a9df"/><stop offset="1" stop-color="#70ecf8"/>
     </linearGradient>
   </defs>
   <g class="nd-shield" fill="url(#nd-metal)">
@@ -30,7 +30,7 @@
       <path d="M95 109L151 177L154 194L102 132L102 186L95 177Z" fill="url(#nd-fold)"/>
     </g>
   </g>
-  <g class="nd-name" fill="var(--white,#111417)" fill-rule="evenodd">
+  <g class="nd-name" fill="#08639f" fill-rule="evenodd">
     <path d="M232 163V97H251L279 131V97H300V163H281L253 129V163Z"/>
     <path d="M300 163L328 97H346L375 163H353L337 124L321 163Z"/>
     <path d="M356 97H379L395 137L410 97H432L405 163H384Z"/>
@@ -41,7 +41,7 @@
     <path d="M756 105L744 119C729 106 710 112 710 131C710 145 720 152 737 147V139H724V124H756V156C732 173 689 166 689 131C689 97 731 84 756 105Z"/>
     <path d="M756 163L784 97H803L833 163H810L793 124L777 163Z"/>
   </g>
-  <g class="nd-sub" stroke="var(--accent,#896500)" stroke-width="7" fill="none" stroke-linejoin="round">
+  <g class="nd-sub" stroke="#008ca9" stroke-width="7" fill="none" stroke-linejoin="round">
     <path class="nd-rules" stroke-width="4" stroke-linecap="round" d="M232 194H296M759 194H826"/>
     <path d="M334 182H317V206H334M317 194H332M358 179V206H376M415 182H398V206H415M398 194H413"/>
     <path d="M459 185C448 175 437 183 437 194S448 213 459 203M477 182H501M489 182V210"/>

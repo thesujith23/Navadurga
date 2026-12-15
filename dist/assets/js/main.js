@@ -1463,6 +1463,8 @@
   if (!btns.length) return;
   function sync() {
     var light = root.getAttribute("data-theme") === "light";
+    var themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", light ? "#f3f3ed" : "#07080a");
     Array.prototype.forEach.call(btns, function (b) {
       b.setAttribute("aria-pressed", light ? "true" : "false");
       b.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");

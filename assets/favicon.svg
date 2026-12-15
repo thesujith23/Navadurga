@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="22 51 199 199" class="nd-brand" role="img" aria-label="Navadurga Electricals">
   <defs>
     <linearGradient id="nd-metal" x1="0" y1="0" x2=".7" y2="1">
-      <stop stop-color="#fff6a0"/><stop offset=".42" stop-color="var(--lime,#ffe500)"/><stop offset="1" stop-color="#c18a00"/>
+      <stop stop-color="#49d8f4"/><stop offset=".42" stop-color="#087fc5"/><stop offset="1" stop-color="#00487e"/>
     </linearGradient>
     <linearGradient id="nd-bevel" x1="0" y1="0" x2="1" y2=".35">
-      <stop stop-color="#8d5900"/><stop offset=".6" stop-color="#edb700"/><stop offset="1" stop-color="#fff491"/>
+      <stop stop-color="#00467e"/><stop offset=".6" stop-color="#008ecb"/><stop offset="1" stop-color="#56e0f2"/>
     </linearGradient>
     <linearGradient id="nd-fold" x1=".4" y1="0" x2=".6" y2="1">
-      <stop stop-color="#986200"/><stop offset=".55" stop-color="#ffdf00"/><stop offset="1" stop-color="#fff78b"/>
+      <stop stop-color="#005798"/><stop offset=".55" stop-color="#00a9df"/><stop offset="1" stop-color="#70ecf8"/>
     </linearGradient>
   </defs>
   <g class="nd-shield" fill="url(#nd-metal)">

@@ -289,7 +289,7 @@ function header(root, active) {
   <div class="wrap header-in">
     ${logo(root, "header")}
     <nav class="nav" aria-label="Main">${links}</nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg></button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="true"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg></button>
     <div class="head-cta"><a class="btn btn--sm" href="${root}contact.html#quote"><span>Get a quote</span></a></div>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i></i><i></i></button>
   </div>
@@ -368,7 +368,7 @@ function footer(root) {
 function shell(o) {
   const root = o.root || "";
   return `<!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -376,7 +376,7 @@ function shell(o) {
 <meta name="description" content="${o.desc}">
 <link rel="canonical" href="${canonical(o.path)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#07080a">
+<meta name="theme-color" content="#f3f3ed">
 <meta name="geo.region" content="IN-KA">
 <meta name="geo.placename" content="Bengaluru">
 <meta property="og:type" content="website">
@@ -395,7 +395,7 @@ function shell(o) {
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${root}assets/css/style.css">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
-<script>try{if(localStorage.getItem("nd-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<script>try{if(localStorage.getItem("nd-theme")==="dark")document.documentElement.removeAttribute("data-theme")}catch(e){}</script>
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("is-loading")}</script>
 <script type="application/ld+json">
 ${JSON.stringify(o.schema, schemaURL, 2)}
