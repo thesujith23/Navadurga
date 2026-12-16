@@ -49,7 +49,7 @@ for (const [path, html] of pages) {
   mkdirSync(dirname(target), {recursive:true});
   writeFileSync(target, html);
 }
-for (const name of ["assets", "robots.txt", "sitemap.xml", "vercel.json"]) {
+for (const name of ["assets", "admin", "robots.txt", "sitemap.xml", "vercel.json"]) {
   cpSync(join(root,name),join(out,name),{recursive:true});
 }
 console.log("Verified and exported " + pages.size + " pages to dist. No files uploaded.");

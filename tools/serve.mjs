@@ -1,8 +1,18 @@
 // Minimal static file server for local preview.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
+import { existsSync, readFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+
+// Local chat key: put GROQ_API_KEY=... in .env.chat.local (never commit this file).
+const chatEnv = fileURLToPath(new URL("../.env.chat.local", import.meta.url));
+if (existsSync(chatEnv)) {
+  for (const line of readFileSync(chatEnv, "utf8").split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
+    if (m) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+  }
+}
 
 const published = process.argv.includes("--dist");
 const root = fileURLToPath(new URL(published ? "../dist/" : "../", import.meta.url));
@@ -22,6 +32,10 @@ const types = {
 createServer(async (req, res) => {
   try {
     const requestUrl = new URL(req.url, "http://localhost");
+    if (requestUrl.pathname === "/api/chat") {
+      const { default: chatHandler } = await import("../api/chat.mjs");
+      return chatHandler(req, res);
+    }
     let p = decodeURIComponent(requestUrl.pathname);
     if (/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(p)) {
       const clean = p.replace(/(?:^|\/)index\.html$/, "/").replace(/\.html$/, "/");
@@ -47,6 +61,15 @@ createServer(async (req, res) => {
     let file = normalize(join(root, p));
     if (!file.startsWith(normalize(root))) { res.writeHead(403).end("Forbidden"); return; }
     try { if ((await stat(file)).isDirectory()) file = join(file, "index.html"); } catch { /* ignore */ }
+    // Source pages use relative "assets/..." links. Under /about/ or /careers/ the browser asks for /about/assets/...; map that back to /assets/...
+    const hasFile = await stat(file).then(s => s.isFile()).catch(() => false);
+    if (!hasFile) {
+      const i = p.indexOf("/assets/");
+      if (i > 0) {
+        const alt = normalize(join(root, p.slice(i)));
+        if (alt.startsWith(normalize(root)) && await stat(alt).then(s => s.isFile()).catch(() => false)) file = alt;
+      }
+    }
     const body = await readFile(file);
     res.writeHead(200, { "content-type": types[extname(file)] || "application/octet-stream" });
     res.end(body);

@@ -1,0 +1,292 @@
+/* Navadurga Electricals — website chat assistant */
+.ndchat {
+  --c-lime: #ffe500;
+  --c-ink: #07080a;
+  --c-panel: #0b0d0f;
+  --c-panel-2: #12161a;
+  --c-text: #f4f6f1;
+  --c-soft: #c3c9c1;
+  --c-muted: #8a928a;
+  --c-line: rgba(244, 246, 241, 0.12);
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 95;
+  font-family: var(--sans, "Instrument Sans", system-ui, sans-serif);
+  line-height: 1.45;
+}
+
+.ndchat__fab {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid rgba(7, 8, 10, 0.2);
+  background: var(--c-lime);
+  color: var(--c-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), 0 0 0 6px rgba(255, 229, 0, 0.12);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, box-shadow 0.22s ease;
+}
+.ndchat__fab svg { width: 26px; height: 26px; }
+.ndchat__fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 8px rgba(255, 229, 0, 0.16); }
+.ndchat__fab:focus-visible,
+.ndchat__close:focus-visible,
+.ndchat__send:focus-visible,
+.ndchat__chips button:focus-visible { outline: 2px solid var(--c-lime); outline-offset: 3px; }
+.ndchat.is-open .ndchat__fab { opacity: 0; transform: scale(0.8); pointer-events: none; }
+.ndchat.is-busy .ndchat__fab { pointer-events: auto; }
+
+.ndchat__panel {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(384px, calc(100vw - 2rem));
+  height: min(600px, calc(100vh - 2rem));
+  height: min(600px, calc(100svh - 2rem));
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0e1114 0%, var(--c-panel) 42%, #070809 100%);
+  color: var(--c-text);
+  border: 1px solid var(--c-line);
+  border-radius: 20px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transform-origin: bottom right;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ndchat__panel[hidden] { display: none; }
+.ndchat.is-shown .ndchat__panel { opacity: 1; transform: none; }
+.ndchat__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 140px;
+  background: radial-gradient(420px 160px at 12% 0%, rgba(255, 229, 0, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.ndchat__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 0.9rem 0.85rem 1rem;
+  border-bottom: 1px solid var(--c-line);
+  background: rgba(7, 8, 10, 0.5);
+  backdrop-filter: blur(8px);
+}
+.ndchat__mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--c-lime);
+  color: var(--c-ink);
+  box-shadow: 0 6px 16px rgba(255, 229, 0, 0.22);
+}
+.ndchat__mark svg { width: 20px; height: 20px; fill: currentColor; }
+.ndchat__who { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.ndchat__who b { font-family: var(--display, "Bricolage Grotesque", sans-serif); font-size: 0.98rem; letter-spacing: 0.01em; }
+.ndchat__who span { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--mono, ui-monospace, monospace); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); margin-top: 0.15rem; }
+.ndchat__who i { width: 6px; height: 6px; border-radius: 50%; background: #56e06b; box-shadow: 0 0 0 3px rgba(86, 224, 107, 0.18); }
+.ndchat__close {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid var(--c-line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--c-soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.ndchat__close svg { width: 16px; height: 16px; }
+.ndchat__close:hover { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: rgba(244, 246, 241, 0.24); }
+
+.ndchat__log {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 0.9rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+.ndchat__log::-webkit-scrollbar { width: 6px; }
+.ndchat__log::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 99px; }
+
+.ndchat__msg {
+  max-width: 86%;
+  padding: 0.62rem 0.8rem;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.ndchat__msg p { margin: 0; white-space: pre-line; }
+.ndchat__msg p + p { margin-top: 0.4rem; }
+.ndchat__msg--bot {
+  align-self: flex-start;
+  background: var(--c-panel-2);
+  border: 1px solid rgba(244, 246, 241, 0.09);
+  color: var(--c-text);
+  border-bottom-left-radius: 5px;
+}
+.ndchat__msg--user {
+  align-self: flex-end;
+  background: var(--c-lime);
+  color: var(--c-ink);
+  font-weight: 500;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 6px 18px rgba(255, 229, 0, 0.14);
+}
+.ndchat__msg--help { border-color: rgba(255, 229, 0, 0.28); }
+.ndchat__links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.ndchat__links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.65rem;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 229, 0, 0.4);
+  color: var(--c-lime);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.ndchat__links a:hover { background: rgba(255, 229, 0, 0.12); }
+
+.ndchat__typing { display: inline-flex; gap: 4px; align-items: center; padding: 0.75rem 0.85rem; }
+.ndchat__typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--c-muted); display: block; }
+
+.ndchat__chips {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.15rem 0.9rem 0.55rem;
+}
+.ndchat__chips[hidden] { display: none; }
+.ndchat__chips button {
+  border: 1px solid rgba(255, 229, 0, 0.32);
+  background: rgba(255, 229, 0, 0.06);
+  color: var(--c-text);
+  border-radius: 99px;
+  padding: 0.4rem 0.72rem;
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.ndchat__chips button:hover { background: rgba(255, 229, 0, 0.14); border-color: rgba(255, 229, 0, 0.6); transform: translateY(-1px); }
+
+.ndchat__form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0.75rem;
+  padding: 0.32rem 0.32rem 0.32rem 0.85rem;
+  background: #0f1316;
+  border: 1px solid var(--c-line);
+  border-radius: 99px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.ndchat__form:focus-within { border-color: rgba(255, 229, 0, 0.55); box-shadow: 0 0 0 3px rgba(255, 229, 0, 0.1); }
+.ndchat__input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--c-text);
+  font: inherit;
+  font-size: 0.86rem;
+  padding: 0.45rem 0;
+}
+.ndchat__input::placeholder { color: var(--c-muted); }
+.ndchat__send {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c-lime);
+  color: var(--c-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.ndchat__send svg { width: 18px; height: 18px; }
+.ndchat__send:hover { transform: scale(1.06); }
+.ndchat__send:disabled { opacity: 0.45; cursor: default; transform: none; }
+.ndchat__note {
+  position: relative;
+  margin: 0;
+  padding: 0.5rem 0.9rem 0.75rem;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: var(--c-muted);
+  text-align: center;
+}
+.ndchat__note a { color: var(--c-soft); text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .ndchat {
+    right: max(0.8rem, env(safe-area-inset-right));
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .ndchat__fab { width: 52px; height: 52px; }
+  .ndchat__fab svg { width: 23px; height: 23px; }
+  .ndchat__panel {
+    right: 0.6rem;
+    left: 0.6rem;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    width: auto;
+    height: min(72vh, 560px);
+    height: min(72svh, 560px);
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ndchat__fab { animation: ndchat-pulse 2.8s ease-in-out 1.2s infinite; }
+  .ndchat.is-open .ndchat__fab { animation: none; }
+  .ndchat__msg { animation: ndchat-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .ndchat__typing i { animation: ndchat-dot 1s ease-in-out infinite; }
+  .ndchat__typing i:nth-child(2) { animation-delay: 0.15s; }
+  .ndchat__typing i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes ndchat-pulse {
+    0%, 100% { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), 0 0 0 6px rgba(255, 229, 0, 0.12); }
+    50% { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), 0 0 0 13px rgba(255, 229, 0, 0.04); }
+  }
+  @keyframes ndchat-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ndchat-dot {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ndchat__panel, .ndchat__fab, .ndchat__send, .ndchat__chips button { transition: none; }
+  .ndchat__panel { transform: none; }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07080a">
+<title>Careers admin | Navadurga Electricals</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <section class="login" id="login-view" aria-labelledby="login-title">
+    <div class="scene" aria-hidden="true">
+      <span class="glow glow--a"></span>
+      <span class="glow glow--b"></span>
+      <span class="grid"></span>
+      <span class="sweep"></span>
+    </div>
+    <div class="login-card" id="login-card">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+        </span>
+        <span class="brand-name">Navadurga Electricals</span>
+      </div>
+      <h1 id="login-title">Careers admin</h1>
+      <p class="hint">Sign in to update the careers page.</p>
+      <form id="login-form" novalidate>
+        <label class="field">
+          <span>Username</span>
+          <input id="username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <span class="pw">
+            <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+            <button class="eye" id="toggle-pw" type="button" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg>
+            </button>
+          </span>
+        </label>
+        <p class="msg" id="login-msg" role="alert"></p>
+        <button class="btn btn--primary btn--block" type="submit" id="login-btn">
+          <span class="spinner" aria-hidden="true"></span><span class="btn-label">Log in</span>
+        </button>
+      </form>
+      <p class="foot">Private page for Navadurga Electricals staff.</p>
+    </div>
+  </section>
+
+  <section class="editor" id="editor-view" hidden aria-label="Careers page editor">
+    <header class="bar">
+      <div class="bar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+        </span>
+        <div>
+          <p class="mark">Navadurga Electricals</p>
+          <h1>Careers page</h1>
+        </div>
+      </div>
+      <div class="bar-actions">
+        <span class="who" id="who"></span>
+        <a class="btn btn--ghost" href="/careers/" target="_blank" rel="noopener">View page ↗</a>
+        <button class="btn btn--ghost" id="logout" type="button">Log out</button>
+      </div>
+    </header>
+    <p class="lead">Change what you need, then press <b>Save changes</b>. The website updates by itself.</p>
+    <div id="edit-form"></div>
+    <div class="savebar">
+      <div class="savebar-in">
+        <span class="msg" id="save-msg" role="status" aria-live="polite"></span>
+        <button class="btn btn--primary" id="save" type="button" disabled>
+          <span class="spinner" aria-hidden="true"></span><span class="btn-label">Save changes</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

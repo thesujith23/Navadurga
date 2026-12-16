@@ -394,6 +394,7 @@ function shell(o) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${root}assets/css/style.css">
+<link rel="stylesheet" href="${root}assets/css/chat.css">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("nd-theme")==="dark")document.documentElement.removeAttribute("data-theme")}catch(e){}</script>
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("is-loading")}</script>
@@ -418,6 +419,7 @@ ${o.body}
 ${footer(root)}
 ${bar(root)}
 <script src="${root}assets/js/main.js" defer></script>
+<script src="${root}assets/js/chat.js" defer></script>
 </body>
 </html>
 `;
@@ -1413,48 +1415,70 @@ function companyPage(slug, heading, intro, image, content, action, hero) {
   });
 }
 
-const careersEmail = "careers@navadurgaelectricals.com";
+/* ---------- careers content: edit content/careers.json ---------- */
+const careersFile = new URL("../content/careers.json", import.meta.url);
+let careers;
+try {
+  careers = JSON.parse(readFileSync(careersFile, "utf8"));
+} catch (err) {
+  throw new Error("content/careers.json is not valid JSON: " + err.message);
+}
+for (const key of ["email", "hero", "openings", "steps", "whyJoin", "cta"]) {
+  if (!careers[key]) throw new Error('content/careers.json is missing "' + key + '"');
+}
+if (typeof careers.email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(careers.email)) {
+  throw new Error("content/careers.json: email is not valid");
+}
+if (!Array.isArray(careers.openings.roles)) throw new Error("content/careers.json: openings.roles must be a list");
+if (!careers.openings.roles.length) throw new Error("content/careers.json: add at least one role");
+if (!Array.isArray(careers.steps.items)) throw new Error("content/careers.json: steps.items must be a list");
+if (!Array.isArray(careers.whyJoin.cards)) throw new Error("content/careers.json: whyJoin.cards must be a list");
 
-const roleList = [
-  ["Site electrical engineer", "2+ years · HT/LT sites · Bengaluru"],
-  ["HT / LT panel technician", "ITI or diploma · Panel room"],
-  ["Plumbing supervisor", "3+ years · Commercial projects"],
-  ["Solar installer", "Rooftop · On-grid and hybrid"],
-  ["MEP draughtsman", "AutoCAD · Load and layout drawings"]
-];
+const careerEsc = s =>
+  String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+const careerLines = s => careerEsc(s).replace(/\n/g, "<br>");
+
+const careersEmail = careers.email;
+const roleList = careers.openings.roles;
+const roleWords = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+const roleCount = roleList.length;
+const roleHeading =
+  (roleWords[roleCount] || roleCount) +
+  " role" +
+  (roleCount === 1 ? "" : "s") +
+  "." +
+  (careers.openings.teamLine ? "<br>" + careerEsc(careers.openings.teamLine) : "");
 
 const careerRoles = `<div class="jobs">
     ${roleList
       .map(
-        ([role, meta]) => `<a class="job" href="mailto:${careersEmail}?subject=${encodeURIComponent("Application: " + role)}" data-reveal>
-      <div><h3>${role}</h3><p>${meta}</p></div>
+        (role) => `<a class="job" href="mailto:${careerEsc(careersEmail)}?subject=${encodeURIComponent("Application: " + role.title)}" data-reveal>
+      <div><h3>${careerEsc(role.title)}</h3><p>${careerEsc(role.meta)}</p></div>
       <span class="go">${ic("arrow", 1.8)}</span>
     </a>`
       )
       .join("\n    ")}
   </div>`;
 
-const careerCards = [
-  ["01", "Training", "Learn on live substations and panel rooms next to senior Class I engineers."],
-  ["02", "Safety first", "Helmets, harnesses, gloves and test gear are on us. Every site starts with a safety talk."],
-  ["03", "Clear pay", "Competitive salary, on-time payment and a performance bonus for site teams."],
-  ["04", "Growth", "Technicians move to supervisors and engineers. We promote from inside the team."],
-  ["05", "Balanced weeks", "Site work is planned. We give notice for night shifts and shutdown work."],
-  ["06", "Real variety", "Offices, factories, hospitals and solar plants across Karnataka. No two months match."]
-];
+const careerCards = careers.whyJoin.cards;
+const careerSteps = careers.steps.items;
 
 const recruitment = `
 <section class="section" id="openings">
   <div class="wrap">
     <div class="head" data-reveal>
       <div>
-        <p class="eyebrow">Open roles</p>
-        <h2 class="h2">Five roles.<br>One team.</h2>
+        <p class="eyebrow">${careerEsc(careers.openings.eyebrow)}</p>
+        <h2 class="h2">${roleHeading}</h2>
       </div>
-      <p>Select a role to email your CV. Put the role name in the subject line.</p>
+      <p>${careerEsc(careers.openings.intro)}</p>
     </div>
     ${careerRoles}
-    <p class="mono muted mt-3">No match? Send your CV to <a href="mailto:${careersEmail}">${careersEmail}</a>. We keep good CVs on file.</p>
+    <p class="mono muted mt-3">No match? Send your CV to <a href="mailto:${careerEsc(careersEmail)}">${careerEsc(careersEmail)}</a>. ${careerEsc(careers.openings.note)}</p>
   </div>
 </section>
 
@@ -1462,14 +1486,16 @@ const recruitment = `
   <div class="wrap">
     <div class="head" data-reveal>
       <div>
-        <p class="eyebrow">How to apply</p>
-        <h2 class="h2">Three steps.</h2>
-    </div>
+        <p class="eyebrow">${careerEsc(careers.steps.eyebrow)}</p>
+        <h2 class="h2">${careerLines(careers.steps.heading)}</h2>
+      </div>
     </div>
     <div class="steps steps--3">
-      <div class="step" data-reveal><span class="n">01</span><h3>Email your CV</h3><p>Add your name, phone number, years of experience and the role. A cover letter is optional.</p></div>
-      <div class="step" data-reveal><span class="n">02</span><h3>Short call</h3><p>Our office calls you within three working days to check your experience and notice period.</p></div>
-      <div class="step" data-reveal><span class="n">03</span><h3>Site interview</h3><p>Meet the site engineer at a live project. Bring your licence and certificates.</p></div>
+      ${careerSteps
+        .map(
+          (step, i) => `<div class="step" data-reveal><span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${careerEsc(step.title)}</h3><p>${careerEsc(step.text)}</p></div>`
+        )
+        .join("\n      ")}
     </div>
   </div>
 </section>
@@ -1478,14 +1504,14 @@ const recruitment = `
   <div class="wrap">
     <div class="head" data-reveal>
       <div>
-        <p class="eyebrow">Why join</p>
-        <h2 class="h2">What you get.</h2>
+        <p class="eyebrow">${careerEsc(careers.whyJoin.eyebrow)}</p>
+        <h2 class="h2">${careerLines(careers.whyJoin.heading)}</h2>
       </div>
     </div>
     <div class="cards">
       ${careerCards
         .map(
-          ([k, t, p]) => `<div class="card" data-reveal><span class="k">${k}</span><h3>${t}</h3><p>${p}</p></div>`
+          (card, i) => `<div class="card" data-reveal><span class="k">${String(i + 1).padStart(2, "0")}</span><h3>${careerEsc(card.title)}</h3><p>${careerEsc(card.text)}</p></div>`
         )
         .join("\n      ")}
     </div>
@@ -1494,10 +1520,10 @@ const recruitment = `
 
 <section class="section lime-bg">
   <div class="wrap">
-    <span class="eyebrow" data-reveal>Still reading?</span>
-    <h2 class="h2 mt-2" data-reveal>Send the CV.<br>We reply to all.</h2>
+    <span class="eyebrow" data-reveal>${careerEsc(careers.cta.eyebrow)}</span>
+    <h2 class="h2 mt-2" data-reveal>${careerLines(careers.cta.heading)}</h2>
     <div class="actions mt-3" data-reveal>
-      <a class="btn btn--dark" href="mailto:${careersEmail}"><span>Email ${careersEmail}</span>${ic("arrow")}</a>
+      <a class="btn btn--dark" href="mailto:${careerEsc(careersEmail)}"><span>Email ${careerEsc(careersEmail)}</span>${ic("arrow")}</a>
       <a class="btn btn--ghost" style="border-color:rgba(7,8,10,.3);color:var(--ink)" href="tel:${TEL1}"><span>Call ${PH1}</span></a>
     </div>
   </div>
@@ -1666,7 +1692,7 @@ const enquiryContent = `
 
 const pages = {
   "enquiry.html": companyPage("enquiry", "Project enquiry", "Tell us which service you need, where the site is and when you plan to start. For drawings or tender documents, email our office.", "design.jpg", enquiryContent, `<a class="btn" href="#quote"><span>Start an enquiry</span>${ic("arrow")}</a>`, "hero-enquiry.jpg"),
-  "careers.html": companyPage("careers", "Careers", "Join our electrical and MEP team in Bengaluru. Explore career development and contact us about current openings.", "engineers.jpg", recruitment, `<a class="btn" href="#openings"><span>See open roles</span>${ic("arrow")}</a><a class="btn btn--ghost" href="mailto:${careersEmail}"><span>Email your CV</span></a>`, "hero-careers.jpg"),
+  "careers.html": companyPage("careers", careers.hero.heading, careers.hero.intro, "engineers.jpg", recruitment, `<a class="btn" href="#openings"><span>See open roles</span>${ic("arrow")}</a><a class="btn btn--ghost" href="mailto:${careerEsc(careersEmail)}"><span>Email your CV</span></a>`, "hero-careers.jpg"),
   "clients.html": companyPage("clients", "Our clients", "Meet the organisations we serve across industry, commercial development and public infrastructure in South India.", "facility.jpg", clientContent, '<a class="btn" href="testimonials.html"><span>Read testimonials</span></a>', "hero-clients.jpg"),
   "testimonials.html": companyPage("testimonials", "Testimonials", "Read what project managers, site engineers and clients say about our electrical installations and maintenance.", "panels.jpg", testimonialContent, '<a class="btn" href="clients.html"><span>View our clients</span></a>', "hero-testimonials.jpg"),
   "gallery.html": companyPage("gallery", "Site gallery", "Explore electrical, plumbing, solar and facility work across Karnataka. Select a photograph to view it in full.", "substation.jpg", gallery, '<a class="btn" href="projects.html"><span>View projects</span></a>', "hero-gallery.jpg"),
@@ -1725,3 +1751,4 @@ ${locations.sort().map(url => "  <url><loc>" + url + "</loc></url>").join("\n")}
 // Add local electrical search landing page after generating the sitemap.
 await import('./local-seo.mjs');
 await import('./clean-links.mjs');
+await import('./knowledge.mjs');

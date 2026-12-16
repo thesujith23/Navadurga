@@ -38,8 +38,12 @@ for (const rel of pages) {
     .map((r) => r.split("#")[0].split("?")[0]);
   for (const ref of refs) {
     if (!ref) continue;
-    const target = ref.startsWith("/") ? join(root, ref) : resolve(dirname(file), ref);
-    report(existsSync(target), `${rel}: broken reference ${ref}`);
+    const p = ref.startsWith("/") ? ref.slice(1) : "";
+    const tries = ref.startsWith("/")
+      ? p === "" ? ["index.html"] : p.endsWith("/") ? [p + "index.html", p.slice(0, -1) + ".html"] : [p, p + "/index.html"]
+      : [];
+    const filePath = ref.startsWith("/") ? tries.map((t) => join(root, t)).find((f) => existsSync(f)) : resolve(dirname(file), ref);
+    report(Boolean(filePath && existsSync(filePath)), `${rel}: broken reference ${ref}`);
   }
 }
 console.log(failures === 0 ? `All ${pages.length} pages passed.` : `${failures} problem(s) found.`);

@@ -1,0 +1,87 @@
+{
+  "email": "careers@navadurgaelectricals.com",
+  "hero": {
+    "heading": "Careers",
+    "intro": "Join our electrical and MEP team in Bengaluru. Explore career development and contact us about current openings."
+  },
+  "openings": {
+    "eyebrow": "Open roles",
+    "intro": "Select a role to email your CV. Put the role name in the subject line.",
+    "teamLine": "One team.",
+    "note": "We keep good CVs on file.",
+    "roles": [
+      {
+        "title": "Site electrical engineer",
+        "meta": "2+ years · HT/LT sites · Bengaluru"
+      },
+      {
+        "title": "HT / LT panel technician",
+        "meta": "ITI or diploma · Panel room"
+      },
+      {
+        "title": "Plumbing supervisor",
+        "meta": "3+ years · Commercial projects"
+      },
+      {
+        "title": "Example 1",
+        "meta": "5+ years"
+      },
+      {
+        "title": "Solar installation",
+        "meta": "2+ years Rooftop · On-grid and hybrid"
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How to apply",
+    "heading": "Three steps.",
+    "items": [
+      {
+        "title": "Email your CV",
+        "text": "Add your name, phone number, years of experience and the role. A cover letter is optional."
+      },
+      {
+        "title": "Short call",
+        "text": "Our office calls you within three working days to check your experience and notice period."
+      },
+      {
+        "title": "Site interview",
+        "text": "Meet the site engineer at a live project. Bring your licence and certificates."
+      }
+    ]
+  },
+  "whyJoin": {
+    "eyebrow": "Why join",
+    "heading": "What you get.",
+    "cards": [
+      {
+        "title": "Training",
+        "text": "Learn on live substations and panel rooms next to senior Class I engineers."
+      },
+      {
+        "title": "Safety first",
+        "text": "Helmets, harnesses, gloves and test gear are on us. Every site starts with a safety talk."
+      },
+      {
+        "title": "Clear pay",
+        "text": "Competitive salary, on-time payment and a performance bonus for site teams."
+      },
+      {
+        "title": "Growth",
+        "text": "Technicians move to supervisors and engineers. We promote from inside the team."
+      },
+      {
+        "title": "Balanced weeks",
+        "text": "Site work is planned. We give notice for night shifts and shutdown work."
+      },
+      {
+        "title": "Real variety",
+        "text": "Offices, factories, hospitals and solar plants across Karnataka. No two months match."
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Still reading?",
+    "heading": "Send the CV.\nWe reply to all."
+  }
+}
