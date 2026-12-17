@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07080a">
+<title>Billing | Navadurga Electricals</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<link rel="stylesheet" href="/admin/invoices/billing.css">
+<script src="/admin/vendor/jspdf.umd.min.js" defer></script>
+<script src="/admin/vendor/jspdf.plugin.autotable.min.js" defer></script>
+<script type="module" src="/admin/invoices/billing.js"></script>
+</head>
+<body class="billing-body">
+<main class="billing-shell">
+  <header class="billing-bar no-print">
+    <div class="bar-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+      </span>
+      <div>
+        <p class="mark">Navadurga Electricals</p>
+        <h1 id="page-title">Billing</h1>
+      </div>
+    </div>
+    <nav class="bar-tabs" aria-label="Billing sections">
+      <button type="button" class="tab-btn" data-nav="dashboard">Invoices</button>
+      <button type="button" class="tab-btn" data-nav="settings">Settings</button>
+    </nav>
+    <div class="bar-right">
+      <span class="who" id="who"></span>
+      <a class="btn btn--ghost btn--sm" href="/admin/">Careers admin</a>
+      <button class="btn btn--ghost btn--sm" id="logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <section id="view-dashboard" class="view">
+    <div class="view-head">
+      <div>
+        <h2>Invoices and quotations</h2>
+        <p class="lead" id="dash-count">Loading…</p>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn--ghost" id="new-quote" type="button">＋ New quotation</button>
+        <button class="btn btn--primary" id="new-invoice" type="button">＋ New invoice</button>
+      </div>
+    </div>
+
+    <div class="summary" aria-label="Summary">
+      <div class="sum-card"><span>Invoices billed</span><b id="sum-invoiced">₹0.00</b><small id="sum-count">0 invoices</small></div>
+      <div class="sum-card"><span>Received</span><b id="sum-paid">₹0.00</b></div>
+      <div class="sum-card sum-card--warn"><span>Outstanding</span><b id="sum-outstanding">₹0.00</b></div>
+      <div class="sum-card"><span>Quotations</span><b id="sum-quotes">₹0.00</b><small id="sum-quote-count">0 quotations</small></div>
+    </div>
+
+    <div class="toolbar">
+      <label class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search number, customer or phone" autocomplete="off" aria-label="Search invoices">
+      </label>
+      <label class="sel">Type
+        <select id="filter-type">
+          <option value="">All</option>
+          <option value="invoice">Invoices</option>
+          <option value="quotation">Quotations</option>
+        </select>
+      </label>
+      <label class="sel">Payment
+        <select id="filter-status">
+          <option value="">All</option>
+          <option value="unpaid">Unpaid</option>
+          <option value="partially_paid">Partially paid</option>
+          <option value="paid">Paid</option>
+        </select>
+      </label>
+      <label class="sel">From
+        <input id="filter-from" type="date">
+      </label>
+      <label class="sel">To
+        <input id="filter-to" type="date">
+      </label>
+      <button class="btn btn--ghost btn--sm clear-btn" id="clear-filters" type="button" hidden>Clear <span id="filter-count"></span></button>
+    </div>
+    <p class="msg" id="dash-msg" role="alert"></p>
+
+    <div class="table-wrap">
+      <table class="docs-table" id="docs-table">
+        <thead>
+          <tr><th>Number</th><th>Customer</th><th>Issue date</th><th>Due date</th><th class="num">Amount</th><th>Status</th><th class="act-col">Actions</th></tr>
+        </thead>
+        <tbody id="docs-body"></tbody>
+      </table>
+      <div class="empty" id="docs-empty" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6Z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+        </div>
+        <h3>No documents yet</h3>
+        <p>Create your first invoice or quotation. Numbers are given automatically.</p>
+        <button class="btn btn--primary" id="empty-new" type="button">＋ New invoice</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-editor" class="view" hidden>
+    <div class="editor-top no-print">
+      <div class="editor-head">
+        <button class="btn btn--ghost btn--sm icon-btn" id="back-to-list" type="button" aria-label="Back to invoices">←</button>
+        <div>
+          <p class="eyebrow" id="editor-kind">New invoice</p>
+          <h2><span id="editor-title">Create invoice</span> <span class="dirty-dot" id="dirty-dot" hidden title="Unsaved changes"></span></h2>
+          <p class="hint" id="editor-number"></p>
+        </div>
+        <span class="pill" id="doc-status" hidden></span>
+      </div>
+      <div class="editor-actions">
+        <button class="btn btn--ghost btn--sm" id="duplicate-btn" type="button" hidden>Duplicate</button>
+        <button class="btn btn--ghost btn--sm danger" id="delete-btn" type="button" hidden>Delete</button>
+        <button class="btn btn--ghost btn--sm" id="whatsapp-btn" type="button">WhatsApp</button>
+        <button class="btn btn--ghost btn--sm" id="print-btn" type="button">Print</button>
+        <button class="btn btn--ghost btn--sm" id="pdf-btn" type="button">Download PDF</button>
+        <button class="btn btn--primary" id="save-btn" type="button">
+          <span class="spinner" aria-hidden="true"></span><span class="btn-label">Save</span>
+        </button>
+      </div>
+    </div>
+    <p class="msg" id="editor-msg" role="alert"></p>
+
+    <div class="mobile-tabs no-print" role="tablist" aria-label="Editor view">
+      <button type="button" class="tab-btn is-on" data-mobile-tab="edit" role="tab" aria-selected="true">Edit</button>
+      <button type="button" class="tab-btn" data-mobile-tab="preview" role="tab" aria-selected="false">Preview</button>
+    </div>
+
+    <div class="editor-grid" id="editor-grid">
+      <form class="editor-form no-print" id="doc-form" novalidate>
+        <section class="group">
+          <div class="group-title"><span class="step">1</span><h2>Customer details</h2></div>
+          <div class="frow">
+            <label class="fld"><span>Customer name *</span><input id="f-customerName" maxlength="120" autocomplete="off" placeholder="Name or company"></label>
+            <label class="fld"><span>Phone *</span><input id="f-customerPhone" maxlength="30" autocomplete="off" inputmode="tel" placeholder="10-digit mobile or with +91"></label>
+          </div>
+          <div class="frow">
+            <label class="fld"><span>Email</span><input id="f-customerEmail" type="email" maxlength="120" autocomplete="off" placeholder="name@example.com"></label>
+            <label class="fld"><span>Address</span><textarea id="f-customerAddress" rows="2" maxlength="500" placeholder="Billing address"></textarea></label>
+          </div>
+        </section>
+
+        <section class="group">
+          <div class="group-title"><span class="step">2</span><h2>Dates</h2></div>
+          <div class="frow">
+            <label class="fld"><span id="issue-label">Issue date *</span><input id="f-issueDate" type="date"></label>
+            <label class="fld"><span id="due-label">Due date *</span><input id="f-dueDate" type="date"></label>
+          </div>
+        </section>
+
+        <section class="group">
+          <div class="group-title-row">
+            <div class="group-title"><span class="step">3</span><h2>Line items</h2></div>
+            <button class="btn btn--ghost btn--sm" id="add-item" type="button">＋ Add item</button>
+          </div>
+          <div id="items" class="items"></div>
+        </section>
+
+        <section class="group">
+          <div class="group-title"><span class="step">4</span><h2>Discount and GST</h2></div>
+          <div class="frow">
+            <label class="fld"><span>Discount amount (₹)</span><input id="f-discount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+            <label class="fld check-fld">
+              <span>GST</span>
+              <span class="checkline"><input id="f-gstEnabled" type="checkbox"> Add GST to this document</span>
+            </label>
+          </div>
+          <div id="gst-box" hidden>
+            <div class="gst-modes" role="radiogroup" aria-label="GST type">
+              <label class="radio"><input type="radio" name="gstMode" value="cgst_sgst" checked> CGST + SGST <small>(within state)</small></label>
+              <label class="radio"><input type="radio" name="gstMode" value="igst"> IGST <small>(other state)</small></label>
+            </div>
+            <div class="frow" id="gst-rates"></div>
+          </div>
+        </section>
+
+        <section class="group" id="payment-group">
+          <div class="group-title"><span class="step">5</span><h2>Payment</h2></div>
+          <div class="seg" role="radiogroup" aria-label="Payment status">
+            <label><input type="radio" name="paymentStatus" value="unpaid" checked><span>Unpaid</span></label>
+            <label><input type="radio" name="paymentStatus" value="partially_paid"><span>Partially paid</span></label>
+            <label><input type="radio" name="paymentStatus" value="paid"><span>Paid</span></label>
+          </div>
+          <div class="frow pay-row" id="paid-wrap" hidden>
+            <label class="fld"><span>Amount received (₹) *</span><input id="f-amountPaid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+            <div class="pay-balance"><span>Balance due</span><b id="pay-balance">₹0.00</b></div>
+          </div>
+        </section>
+
+        <section class="group">
+          <div class="group-title"><span class="step">6</span><h2>Notes and terms</h2></div>
+          <label class="fld"><span>Notes</span><textarea id="f-notes" rows="2" maxlength="1500" placeholder="Any note shown on the document"></textarea></label>
+          <label class="fld"><span>Terms and conditions</span><textarea id="f-terms" rows="3" maxlength="1500" placeholder="Payment terms, validity, warranty, etc."></textarea></label>
+        </section>
+      </form>
+
+      <aside class="preview-pane" aria-label="Live preview">
+        <div class="totals-card no-print" id="totals-card"></div>
+        <div class="preview-head no-print">
+          <p class="preview-label">Live preview</p>
+          <div class="preview-tools">
+            <button class="mini-btn" type="button" id="pdf-btn-2">PDF</button>
+            <button class="mini-btn" type="button" id="print-btn-2">Print</button>
+            <button class="mini-btn" type="button" id="whatsapp-btn-2">WhatsApp</button>
+            <button class="mini-btn close-preview" type="button" data-mobile-tab="edit" aria-label="Back to edit">Close</button>
+          </div>
+        </div>
+        <div class="paper-wrap">
+          <div class="preview-paper" id="preview-paper"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-settings" class="view" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Billing settings</h2>
+        <p class="lead">These details appear on every invoice, quotation, PDF and print. Saved in the database.</p>
+      </div>
+    </div>
+    <p class="msg" id="settings-msg" role="alert"></p>
+    <form class="settings-grid" id="settings-form" novalidate>
+      <section class="group">
+        <h2>Business details</h2>
+        <label class="fld"><span>Business name *</span><input id="s-businessName" maxlength="120"></label>
+        <label class="fld"><span>Address *</span><textarea id="s-address" rows="3" maxlength="500"></textarea></label>
+        <div class="frow">
+          <label class="fld"><span>Phone *</span><input id="s-phone" maxlength="40"></label>
+          <label class="fld"><span>Email</span><input id="s-email" type="email" maxlength="120"></label>
+        </div>
+        <label class="fld"><span>GSTIN</span><input id="s-gstin" maxlength="15" placeholder="29ABCDE1234F1Z5"><small class="help">15 letters and numbers. Leave empty if not registered.</small></label>
+      </section>
+      <section class="group">
+        <h2>Payment details</h2>
+        <div class="frow">
+          <label class="fld"><span>Bank name</span><input id="s-bankName" maxlength="120"></label>
+          <label class="fld"><span>Account name</span><input id="s-accountName" maxlength="120"></label>
+        </div>
+        <div class="frow">
+          <label class="fld"><span>Account number</span><input id="s-accountNumber" maxlength="60"></label>
+          <label class="fld"><span>IFSC</span><input id="s-ifsc" maxlength="20" placeholder="HDFC0001234"><small class="help">11 characters, like HDFC0001234.</small></label>
+        </div>
+        <label class="fld"><span>UPI ID</span><input id="s-upi" maxlength="120" placeholder="name@bank"><small class="help">Shown on the invoice so customers can pay.</small></label>
+      </section>
+      <section class="group">
+        <h2>Numbering and defaults</h2>
+        <div class="frow">
+          <label class="fld"><span>Invoice prefix</span><input id="s-invoicePrefix" maxlength="12" placeholder="INV"><small class="help" id="prefix-example-inv">Next invoice: INV-2026-0001</small></label>
+          <label class="fld"><span>Quotation prefix</span><input id="s-quotePrefix" maxlength="12" placeholder="QTN"><small class="help" id="prefix-example-qt">Next quotation: QTN-2026-0001</small></label>
+        </div>
+        <div class="frow">
+          <label class="fld check-fld">
+            <span>Default GST</span>
+            <span class="checkline"><input id="s-defaultGstEnabled" type="checkbox"> Turn on GST for new documents</span>
+          </label>
+          <label class="fld"><span>Default GST type</span>
+            <select id="s-defaultGstMode">
+              <option value="cgst_sgst">CGST + SGST</option>
+              <option value="igst">IGST</option>
+            </select>
+          </label>
+        </div>
+        <div class="frow three">
+          <label class="fld"><span>CGST %</span><input id="s-defaultCgstRate" type="number" min="0" max="100" step="0.01"></label>
+          <label class="fld"><span>SGST %</span><input id="s-defaultSgstRate" type="number" min="0" max="100" step="0.01"></label>
+          <label class="fld"><span>IGST %</span><input id="s-defaultIgstRate" type="number" min="0" max="100" step="0.01"></label>
+        </div>
+        <label class="fld"><span>Default notes</span><textarea id="s-defaultNotes" rows="2" maxlength="1500"></textarea></label>
+        <label class="fld"><span>Default terms and conditions</span><textarea id="s-defaultTerms" rows="3" maxlength="1500"></textarea></label>
+      </section>
+      <div class="settings-actions">
+        <button class="btn btn--ghost btn--sm" id="reset-defaults" type="button">Reset defaults</button>
+        <button class="btn btn--primary" id="save-settings" type="button">
+          <span class="spinner" aria-hidden="true"></span><span class="btn-label">Save settings</span>
+        </button>
+      </div>
+    </form>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

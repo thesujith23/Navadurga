@@ -1,0 +1,9 @@
+{
+  "name": "navadurga-website",
+  "private": true,
+  "type": "module",
+  "description": "Navadurga Electricals website",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  }
+}

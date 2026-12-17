@@ -1,8 +1,7 @@
 // Admin API for the careers content. No database: content lives in content/careers.json in GitHub.
-import { scryptSync, timingSafeEqual, createHmac } from "node:crypto";
+import { timingSafeEqual } from "node:crypto";
+import { COOKIE, MAX_AGE, makeToken, checkToken, cookies, passwordOk } from "./_auth.mjs";
 
-const COOKIE = "nd_admin";
-const MAX_AGE = 8 * 60 * 60;
 const LIMIT_MAX = 5;
 const LIMIT_WINDOW = 15 * 60 * 1000;
 const attempts = new Map();
@@ -25,37 +24,6 @@ const readBody = req =>
     req.on("end", () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error("Bad JSON body")); } });
     req.on("error", reject);
   });
-
-const cookies = req =>
-  Object.fromEntries((req.headers.cookie || "").split(";").map(p => p.trim().split("=")).filter(p => p[0])
-    .map(([k, ...v]) => [k, decodeURIComponent(v.join("="))]));
-
-const sign = v => createHmac("sha256", process.env.ADMIN_SESSION_SECRET || "").update(v).digest("base64url");
-
-const makeToken = user => {
-  const payload = Buffer.from(JSON.stringify({ u: user, exp: Date.now() + MAX_AGE * 1000 })).toString("base64url");
-  return payload + "." + sign(payload);
-};
-
-const checkToken = token => {
-  if (!token || !process.env.ADMIN_SESSION_SECRET) return null;
-  const [payload, mac] = token.split(".");
-  if (!payload || !mac) return null;
-  const want = sign(payload);
-  if (mac.length !== want.length || !timingSafeEqual(Buffer.from(mac), Buffer.from(want))) return null;
-  try {
-    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    return data.exp > Date.now() ? data : null;
-  } catch { return null; }
-};
-
-const passwordOk = (password, stored) => {
-  const parts = String(stored || "").split("$");
-  if (parts.length !== 3 || parts[0] !== "scrypt") return false;
-  const want = Buffer.from(parts[2], "hex");
-  const got = scryptSync(String(password || ""), Buffer.from(parts[1], "hex"), want.length);
-  return want.length === got.length && timingSafeEqual(want, got);
-};
 
 const clientIp = req => String(req.headers["x-forwarded-for"] || req.headers["x-real-ip"] ||
   (req.socket && req.socket.remoteAddress) || "local").split(",")[0].trim();

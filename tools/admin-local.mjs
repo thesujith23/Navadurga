@@ -30,8 +30,17 @@ if (existsSync(chatEnv)) {
     if (m) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
   }
 }
+const billingEnv = join(root, ".env.billing.local");
+if (existsSync(billingEnv)) {
+  for (const line of readFileSync(billingEnv, "utf8").split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
+    if (m) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "").trim();
+  }
+}
 
 const { default: handler } = await import("../api/admin.mjs");
+const { checkToken, cookies, COOKIE } = await import("../api/_auth.mjs");
+const signedIn = req => !!checkToken(cookies(req)[COOKIE]);
 const port = Number(process.env.PORT) || 4400;
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -42,7 +51,8 @@ const types = {
   ".jpg": "image/jpeg",
   ".svg": "image/svg+xml",
   ".xml": "application/xml",
-  ".txt": "text/plain; charset=utf-8"
+  ".txt": "text/plain; charset=utf-8",
+  ".json": "application/json; charset=utf-8"
 };
 const notFound = res => { res.writeHead(404, { "content-type": "text/plain" }); res.end("Not found"); };
 const isFile = async f => { try { return (await stat(f)).isFile(); } catch { return false; } };
@@ -70,11 +80,30 @@ createServer(async (req, res) => {
       const { default: chatHandler } = await import("../api/chat.mjs");
       return chatHandler(req, res);
     }
+    if (url.pathname === "/api/invoices" || url.pathname.startsWith("/api/invoices/")) {
+      if (!signedIn(req)) {
+        res.writeHead(401, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+        res.end(JSON.stringify({ error: "Please log in again." }));
+        return;
+      }
+      const { default: invoicesHandler } = await import("../api/invoices.mjs");
+      return invoicesHandler(req, res);
+    }
     let p = decodeURIComponent(url.pathname);
+
+    // Billing area: same protection as the live middleware.
+    if (p === "/admin/invoices" || p.startsWith("/admin/invoices/")) {
+      if (!signedIn(req)) {
+        res.writeHead(307, { Location: "/admin/?next=/admin/invoices/" });
+        res.end();
+        return;
+      }
+    }
 
     // Admin files: only the admin folder.
     if (p === "/admin" || p === "/admin/" || p.startsWith("/admin/")) {
       if (p === "/admin" || p === "/admin/") p = "/admin/index.html";
+      if (p === "/admin/invoices" || p === "/admin/invoices/") p = "/admin/invoices/index.html";
       const file = normalize(join(root, p));
       if (!file.startsWith(normalize(join(root, "admin")) + sep)) return notFound(res);
       if (!(await isFile(file))) return notFound(res);

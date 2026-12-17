@@ -5,6 +5,15 @@ const esc = s =>
   String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const state = { content: null, dirty: false, busy: false };
+
+function nextTarget() {
+  const raw = new URLSearchParams(location.search).get("next");
+  if (!raw || raw.startsWith("//") || raw.includes("\\")) return "";
+  try {
+    const u = new URL(raw, location.origin);
+    return u.origin === location.origin && /^\/admin\//.test(u.pathname) ? u.pathname + u.search + u.hash : "";
+  } catch { return ""; }
+}
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ROW_WORD = { roles: "role", steps: "step", cards: "card" };
 const ROW_MAX = { roles: 20, steps: 8, cards: 12 };
@@ -469,6 +478,8 @@ $("login-form").addEventListener("submit", async e => {
   try {
     await api("login", { username, password });
     $("password").value = "";
+    const next = nextTarget();
+    if (next) { location.href = next; return; }
     const data = await api("get");
     if (!data.content) throw new Error("The careers text file was not found.");
     state.content = data.content;
@@ -506,6 +517,8 @@ window.addEventListener("beforeunload", e => {
 (async function load() {
   try {
     const data = await api("get");
+    const next = nextTarget();
+    if (next) { location.replace(next); return; }
     if (!data.content) throw new Error("The careers text file was not found.");
     state.content = data.content;
     render(data.content);
